@@ -24,11 +24,11 @@ class Booking(models.Model):
 
         #Aqui validamos que la hora a la que empieza y acaba la reserva son del mismo dia
         if self.start_datetime.date() != self.end_datetime.date():
-            raise ValidationError("Error")
+            raise ValidationError("La hora de inicio y fin deben ser del mismo dia.")
 
         #Aqui validamos que la hora a la que empieza es antes de la hora a la que acaba
         if self.start_datetime >= self.end_datetime:
-            raise ValidationError("Error")
+            raise ValidationError("La hora de inicio no puede ser mas tarde de la de final.")
         
         #Aqui validamos que las horas de la reserva esten dentro del horario de apertura
         dias = ["L","M","X","J","V","S","D"]
@@ -43,9 +43,9 @@ class Booking(models.Model):
         hora_fin = self.end_datetime.time()
 
         if hora_inicio < availability.opening_time:
-            raise ValidationError("Error")
+            raise ValidationError("El recinto no abre a estas horas")
         
         if hora_fin > availability.closing_time:
-            raise ValidationError("Error")
+            raise ValidationError("El recinto no abre a estas horas")
         
         

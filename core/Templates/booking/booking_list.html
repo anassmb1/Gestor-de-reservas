@@ -20,6 +20,7 @@
                     <p>{{ booking.court }} - {{ booking.court.type }}</p>
                 </div>
                     <p><a href="{% url 'booking_update' booking.pk %}">Editar reserva</a></p>
+                    <p><a href="{% url 'booking_delete' booking.pk %}">Eliminar reserva</a></p>
             </div>
         {% endfor %}
         </div>

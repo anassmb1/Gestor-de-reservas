@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block head_title %}Borrar reserva{% endblock %}
+    
+{% block page_content %}
+    {% include '_includes/_messages.html' %}
+    <div class="container">
+    <h1>Borrar reserva</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        <p>¿Estás seguro que quieres eliminar la siguiente reserva?</p>
+        <p>Fecha: {{ reserva.start_datetime|date:"d/m/Y" }}</p>
+        <p>Hora: {{ reserva.start_datetime.time }} - {{ booking.end_datetime.time }}</p>
+        <p>Pista: {{ reserva.court.type }}</p>
+        <button class="btn btn-primary">Eliminar</button>
+        <p><a href="{% url 'booking_list' %}">Cancelar</a></p>
+    </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block head_title %}Confirmar reserva recurrente{% endblock %}
+    
+{% block page_content %}
+    {% include '_includes/_messages.html' %}
+    <div class="container">
+    <h1>Confirmar reserva recurrente</h1>
+        <form action="" method="post">
+        {% csrf_token %}
+            {% if no_disponibles %}
+                <p>Estos horarios no estan disponibles:</p>
+                <ul>
+                    {% for inicio, fin in  no_disponibles %}
+                        <li>{{ inicio|date:"d/m/Y" }}: De {{ inicio.time }} a {{ fin.time }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+                <p>Estos son los horarios que reservará si confirma:</p>
+                <ul>
+                    {% for inicio, fin in disponibles %}
+                        <li>{{ inicio|date:"d/m/Y" }}: De {{ inicio.time }} a {{ fin.time }}</li>
+                    {% endfor %}
+                </ul>
+                <p><button type="submit" class="btn btn-primary">Confirmar</button></p>
+                <p><a href="{% url 'booking_create' %}">Cancelar</a></p>
+        </form>
+    </div>
+{% endblock %}

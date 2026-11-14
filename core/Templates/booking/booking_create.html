@@ -12,6 +12,8 @@
             {{ form.court_type|as_crispy_field }}
             {{ form.start_datetime|as_crispy_field }}
             {{ form.end_datetime|as_crispy_field }}
+            {{ form.recurrente|as_crispy_field }}
+            {{ form.semanas|as_crispy_field }}  
             {{ form.non_field_errors }}
             <button type="submit" class="btn btn-primary">Nueva reserva</button>
         </form>
