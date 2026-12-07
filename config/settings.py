@@ -18,13 +18,13 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "clave-local-de-desarrollo")
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "gestor-de-reservas-lfxk.onrender.com",
+    "gestor-de-reservas-1.onrender.com",
     "localhost",
     "127.0.0.1",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://gestor-de-reservas-lfxk.onrender.com",
+    "https://gestor-de-reservas-1.onrender.com",
 ]
 
 
