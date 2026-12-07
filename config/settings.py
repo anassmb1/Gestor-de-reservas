@@ -12,7 +12,7 @@ TEMPLATES_DIR = BASE_DIR/ 'core'/ 'Templates'
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-abc123456789"
+SECRET_KEY = os.environ.get("SECRET_KEY", "clave-local-de-desarrollo")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
@@ -86,10 +86,16 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+if os.environ.get("RENDER"):
+    DATABASE_PATH = "/var/data/db.sqlite3"
+else:
+    DATABASE_PATH = BASE_DIR / "db.sqlite3"
+
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": DATABASE_PATH,
     }
 }
 
