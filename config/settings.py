@@ -86,16 +86,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-if os.environ.get("RENDER"):
-    DATABASE_PATH = "/var/data/db.sqlite3"
-else:
-    DATABASE_PATH = BASE_DIR / "db.sqlite3"
-
-
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": DATABASE_PATH,
+        "NAME": BASE_DIR / "db.sqlite3",
     }
 }
 
