@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'booking/css/calendario.css' %}">
+{% endblock %}
+{% block head_title %}Calendario{% endblock %}
+    
+{% block page_content %}
+    {% include '_includes/_messages.html' %}
+    <div class="container">
+        <h1>Calendario de reservas</h1>
+        <div class="mes">
+            <h2>{{ mes_actual|date:"F Y" }}</h2>
+        </div>
+        <div class="calendario">
+            {% for dia in dias_semana %}
+                    <div class="{% if dia == hoy %}dia_hoy{% else %}dia{% endif %}">
+                        <div>{{ dia|date:"l" }}</div>
+                        <div>{{ dia|date:"d" }}</div>
+                        <div class="reservas">
+                            {% for reserva in reservas %}
+                            {% if reserva.start_datetime.date == dia %}
+                            <div class="reserva">
+                                {{ reserva.start_datetime|date:"H:i" }}
+                                -
+                                {{ reserva.end_datetime|date:"H:i" }}
+                                <p>Pista {{ reserva.court.type }}</p>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+            {% endfor %}    
+        </div>
+        </div>
+        <div class="navegacion-semana">
+            <a href="{% url 'calendario' %}?semana={{ semana|add:'-1' }}">← Anterior</a>
+            <a href="{% url 'calendario' %}">Semana actual</a>
+            <a href="{% url 'calendario' %}?semana={{ semana|add:'1' }}">Siguiente →</a>
+        </div>
+    </div>
+{% endblock %}

@@ -3,10 +3,40 @@ from django.urls import reverse_lazy, reverse
 from django.views.generic.edit import CreateView, UpdateView, DeleteView 
 from django.views.generic import ListView, TemplateView
 from django.contrib import messages
-from datetime import datetime
+from datetime import datetime, date, timedelta
 
 from .models import Booking
 from .forms import BookingForm
+
+def obtener_dias_semana(desplazamiento):
+    hoy = date.today()
+    semana_deseada = desplazamiento
+    lunes = hoy - timedelta(days=hoy.weekday()) + timedelta(weeks=semana_deseada)
+    dias_de_la_semana = []
+
+    for i in range(7):
+        dias_de_la_semana.append(lunes + timedelta(days=i))
+
+    return dias_de_la_semana
+
+class CalendarioView(TemplateView):
+    template_name = "calendario.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        semana = int(self.request.GET.get("semana", 0))
+        dias_semana = obtener_dias_semana(semana)
+        context["dias_semana"] = dias_semana
+        context["semana"] = semana
+        context["mes_actual"] = dias_semana[3]
+        hoy = date.today()
+        context["hoy"] = hoy
+        reservas = Booking.objects.filter(
+            start_datetime__date__range=(dias_semana[0],dias_semana[-1])
+        )
+        context["reservas"] = reservas
+
+        return context
 
 class CreateBookingView(CreateView):
     template_name = "booking/booking_create.html"
